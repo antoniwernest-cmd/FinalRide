@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Grade 2 Math Preassessment</title>
+<style>
+:root{--bg:#f7f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#d0d5dd;--blue:#2563eb;--green:#16803c;--red:#b42318;--orange:#f97316;--shadow:0 8px 22px rgba(16,24,40,.10)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:50;background:#111827;color:#fff;padding:10px 14px;box-shadow:var(--shadow)}h1{font-size:20px;margin:0}.sub{font-size:12px;opacity:.9;margin-top:2px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 58px)}aside{position:sticky;top:58px;height:calc(100vh - 58px);overflow:hidden;background:#e5e7eb;border-right:1px solid #cbd5e1;padding:10px;display:flex;flex-direction:column;gap:10px}
+.box,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 9px rgba(0,0,0,.04)}.box{padding:10px}label{display:block;font-weight:bold;font-size:13px;margin-bottom:5px}#studentId{width:100%;font-size:22px;text-align:center;padding:8px;border:2px solid #9ca3af;border-radius:10px}.small{font-size:12px;color:var(--muted);line-height:1.35}
+.questionList{flex:1;overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}.qNav{border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:8px 4px;font-size:12px;cursor:pointer;min-height:36px}.qNav.active{border:2px solid var(--blue);background:#dbeafe;font-weight:bold}.qNav.correct{background:#dcfce7;border-color:#86efac}.qNav.incorrect{background:#fee2e2;border-color:#fca5a5}.qNav.supported::after{content:" 🐱"}
+main{position:relative;padding:14px 14px 110px}.content{max-width:920px;margin:0 auto}.topbar{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 10px;font-size:13px}.card{padding:18px;margin-bottom:12px}
+.teacherTools{position:fixed;left:245px;top:118px;z-index:35;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}.teacherTools .title{font-size:11px;font-weight:bold;text-align:center;line-height:1.1}.supportBtn{border:2px solid #cbd5e1;border-radius:12px;padding:9px 8px;font-weight:bold;cursor:pointer;min-width:82px;background:#fff}.supportBtn.white{background:#fff}.supportBtn.orange{background:#ffedd5;border-color:#fb923c}.supportBtn.grey{background:#f3f4f6}
+.questionTitle{font-weight:bold;font-size:19px;margin-bottom:8px}.prompt{font-size:24px;line-height:1.3;margin:10px 0}.visual{font-size:34px;letter-spacing:2px;white-space:pre-wrap;background:#f9fafb;border:2px dashed #cbd5e1;border-radius:18px;padding:18px;margin:12px 0;min-height:90px;text-align:center;line-height:1.5}.skillTag{display:inline-block;background:#eef2ff;border:1px solid #c7d2fe;border-radius:999px;padding:5px 9px;font-size:12px;margin-bottom:8px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(130px,1fr));gap:10px;margin:16px 0}.choice{font-size:20px;padding:15px;border:2px solid #cbd5e1;background:#fff;border-radius:14px;cursor:pointer}.choice.selected{border-color:var(--blue);background:#dbeafe;font-weight:bold}.choice.lockedCorrect{border-color:#22c55e;background:#dcfce7}.choice:disabled{cursor:not-allowed}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button{font-family:inherit}.controls button,.footer button,.teacherPanel button{border:0;border-radius:12px;padding:11px 14px;font-weight:bold;cursor:pointer}.primary{background:var(--blue);color:#fff}.secondary{background:#e5e7eb;color:#111827}.danger{background:#fee2e2;color:#991b1b}.success{background:#dcfce7;color:#166534}.feedback{font-weight:bold;margin-top:10px;min-height:24px}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}
+.teacherPanel{display:none}.teacherPanel.open{display:block}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.stat{background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:8px;font-size:12px}.stat b{display:block;font-size:18px}.status{font-size:13px;line-height:1.35}.hiddenNetlify{display:none}.footer{position:fixed;bottom:0;left:230px;right:0;background:#111827;color:#fff;padding:10px 14px;z-index:30;box-shadow:0 -8px 18px rgba(0,0,0,.12);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.kbd{background:#374151;border-radius:6px;padding:2px 6px;font-family:monospace}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:relative;top:auto;height:auto}.questionList{max-height:185px}.teacherTools{position:sticky;left:auto;top:58px;flex-direction:row;overflow:auto;margin-bottom:10px}.footer{left:0}.stats{grid-template-columns:repeat(2,1fr)}.prompt{font-size:21px}.visual{font-size:28px}}
+</style>
+</head>
+<body>
+<header><h1>Grade 2 Math Preassessment</h1><div class="sub">Single HTML • Netlify Forms • Visuals for every question • Per-question teacher support</div></header>
+<div class="app">
+<aside>
+ <div class="box"><label for="studentId">Student ID</label><input id="studentId" maxlength="4" inputmode="numeric" placeholder="4 digits"><div class="small">Required before submitting.</div></div>
+ <div class="box"><b>Question List</b><div class="small">Green = correct. Red = checked but not correct. 🐱 = teacher support used.</div></div>
+ <div id="questionList" class="questionList"></div>
+</aside>
+<main>
+ <div class="teacherTools" aria-label="Teacher support buttons">
+  <div class="title">Teacher<br>Support</div>
+  <button class="supportBtn white" onclick="recordTeacherSupport('white')">🤍🐱<br>White</button>
+  <button class="supportBtn orange" onclick="recordTeacherSupport('orange')">🟧🐱<br>Orange</button>
+  <button class="supportBtn grey" onclick="recordTeacherSupport('grey')">⬜🐱<br>Grey</button>
+ </div>
+ <div class="content">
+  <div class="topbar"><div class="pill" id="pagePill">Page 1 of 4</div><div class="pill" id="qPill">Question 1 of 32</div></div>
+  <section class="card" id="questionCard"></section>
+  <section class="card"><b>Submission Status</b><div id="status" class="status">Ready.</div><div class="controls"><button class="secondary" onclick="toggleTeacherPanel()">Teacher Data View</button></div><div id="teacherPanel" class="teacherPanel"><div class="small">Teacher-only summary. This is not needed by students.</div><div class="stats"><div class="stat"><b id="scoreNow">0</b>Correct</div><div class="stat"><b id="attemptedNow">0</b>Attempted</div><div class="stat"><b id="firstTryNow">0</b>First try</div><div class="stat"><b id="supportNow">0</b>Teacher supports</div></div></div></section>
+ </div>
+</main>
+</div>
+<div class="footer"><div><b>Grade 2 Math Preassessment</b> — attempts count only when <span class="kbd">Check Answer</span> is pressed. Correct answers lock.</div><div><button class="secondary" onclick="prevQuestion()">◀ Back</button><button class="secondary" onclick="nextQuestion()">Next ▶</button><button class="success" onclick="submitAssessment(false)">Submit Finished</button><button class="danger" onclick="submitAssessment(true)">Partial Submit</button><button class="secondary" onclick="resetAssessment()">Reset</button></div></div>
+<form name="grade-2-math-preassessment" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="netlifyForm" class="hiddenNetlify">
+<input type="hidden" name="form-name" value="grade-2-math-preassessment"><input name="bot-field">
+<input type="hidden" name="assessmentName" id="nf_assessmentName">
+<input type="hidden" name="studentId" id="nf_studentId">
+<input type="hidden" name="startTime" id="nf_startTime">
+<input type="hidden" name="endTime" id="nf_endTime">
+<input type="hidden" name="elapsedSeconds" id="nf_elapsedSeconds">
+<input type="hidden" name="elapsedMinutes" id="nf_elapsedMinutes">
+<input type="hidden" name="totalQuestions" id="nf_totalQuestions">
+<input type="hidden" name="attemptedQuestions" id="nf_attemptedQuestions">
+<input type="hidden" name="unattemptedQuestions" id="nf_unattemptedQuestions">
+<input type="hidden" name="score" id="nf_score">
+<input type="hidden" name="percentageAttemptedOnly" id="nf_percentageAttemptedOnly">
+<input type="hidden" name="percentageOfAllQuestions" id="nf_percentageOfAllQuestions">
+<input type="hidden" name="firstTryCorrectTotal" id="nf_firstTryCorrectTotal">
+<input type="hidden" name="totalAttempts" id="nf_totalAttempts">
+<input type="hidden" name="totalSelfCorrections" id="nf_totalSelfCorrections">
+<input type="hidden" name="pageVisits" id="nf_pageVisits">
+<input type="hidden" name="partialSubmit" id="nf_partialSubmit">
+<input type="hidden" name="overrideUsed" id="nf_overrideUsed">
+<input type="hidden" name="assessmentLevel" id="nf_assessmentLevel">
+<input type="hidden" name="totalWhiteSupports" id="nf_totalWhiteSupports">
+<input type="hidden" name="totalOrangeSupports" id="nf_totalOrangeSupports">
+<input type="hidden" name="totalGreySupports" id="nf_totalGreySupports">
+<input type="hidden" name="totalTeacherSupports" id="nf_totalTeacherSupports">
+<input type="hidden" name="questionsWithTeacherSupport" id="nf_questionsWithTeacherSupport">
+<input type="hidden" name="independentQuestions" id="nf_independentQuestions">
+<textarea name="allQuestionDataJSON" id="nf_allQuestionDataJSON"></textarea>
+<textarea name="teacherSupportMasterLogJSON" id="nf_teacherSupportMasterLogJSON"></textarea>
+<input type="hidden" name="q1_answer" id="nf_q1_answer">
+<input type="hidden" name="q1_correctAnswer" id="nf_q1_correctAnswer">
+<input type="hidden" name="q1_attempts" id="nf_q1_attempts">
+<input type="hidden" name="q1_selfCorrections" id="nf_q1_selfCorrections">
+<input type="hidden" name="q1_firstTryCorrect" id="nf_q1_firstTryCorrect">
+<input type="hidden" name="q1_correct" id="nf_q1_correct">
+<input type="hidden" name="q1_attempted" id="nf_q1_attempted">
+<input type="hidden" name="q1_page" id="nf_q1_page">
+<input type="hidden" name="q1_item" id="nf_q1_item">
+<input type="hidden" name="q1_skill" id="nf_q1_skill">
+<input type="hidden" name="q1_visual" id="nf_q1_visual">
+<input type="hidden" name="q1_prompt" id="nf_q1_prompt">
+<input type="hidden" name="q1_teacherSupportWhite" id="nf_q1_teacherSupportWhite">
+<input type="hidden" name="q1_teacherSupportOrange" id="nf_q1_teacherSupportOrange">
+<input type="hidden" name="q1_teacherSupportGrey" id="nf_q1_teacherSupportGrey">
+<input type="hidden" name="q1_teacherSupportTotal" id="nf_q1_teacherSupportTotal">
+<input type="hidden" name="q1_teacherSupportUsed" id="nf_q1_teacherSupportUsed">
+<input type="hidden" name="q1_lastTeacherSupport" id="nf_q1_lastTeacherSupport">
+<input type="hidden" name="q1_supportBeforeCheck" id="nf_q1_supportBeforeCheck">
+<input type="hidden" name="q1_supportAfterCheck" id="nf_q1_supportAfterCheck">
+<input type="hidden" name="q1_teacherSupportLog" id="nf_q1_teacherSupportLog">
+<input type="hidden" name="q2_answer" id="nf_q2_answer">
+<input type="hidden" name="q2_correctAnswer" id="nf_q2_correctAnswer">
+<input type="hidden" name="q2_attempts" id="nf_q2_attempts">
+<input type="hidden" name="q2_selfCorrections" id="nf_q2_selfCorrections">
+<input type="hidden" name="q2_firstTryCorrect" id="nf_q2_firstTryCorrect">
+<input type="hidden" name="q2_correct" id="nf_q2_correct">
+<input type="hidden" name="q2_attempted" id="nf_q2_attempted">
+<input type="hidden" name="q2_page" id="nf_q2_page">
+<input type="hidden" name="q2_item" id="nf_q2_item">
+<input type="hidden" name="q2_skill" id="nf_q2_skill">
+<input type="hidden" name="q2_visual" id="nf_q2_visual">
+<input type="hidden" name="q2_prompt" id="nf_q2_prompt">
+<input type="hidden" name="q2_teacherSupportWhite" id="nf_q2_teacherSupportWhite">
+<input type="hidden" name="q2_teacherSupportOrange" id="nf_q2_teacherSupportOrange">
+<input type="hidden" name="q2_teacherSupportGrey" id="nf_q2_teacherSupportGrey">
+<input type="hidden" name="q2_teacherSupportTotal" id="nf_q2_teacherSupportTotal">
+<input type="hidden" name="q2_teacherSupportUsed" id="nf_q2_teacherSupportUsed">
+<input type="hidden" name="q2_lastTeacherSupport" id="nf_q2_lastTeacherSupport">
+<input type="hidden" name="q2_supportBeforeCheck" id="nf_q2_supportBeforeCheck">
+<input type="hidden" name="q2_supportAfterCheck" id="nf_q2_supportAfterCheck">
+<input type="hidden" name="q2_teacherSupportLog" id="nf_q2_teacherSupportLog">
+<input type="hidden" name="q3_answer" id="nf_q3_answer">
+<input type="hidden" name="q3_correctAnswer" id="nf_q3_correctAnswer">
+<input type="hidden" name="q3_attempts" id="nf_q3_attempts">
+<input type="hidden" name="q3_selfCorrections" id="nf_q3_selfCorrections">
+<input type="hidden" name="q3_firstTryCorrect" id="nf_q3_firstTryCorrect">
+<input type="hidden" name="q3_correct" id="nf_q3_correct">
+<input type="hidden" name="q3_attempted" id="nf_q3_attempted">
+<input type="hidden" name="q3_page" id="nf_q3_page">
+<input type="hidden" name="q3_item" id="nf_q3_item">
+<input type="hidden" name="q3_skill" id="nf_q3_skill">
+<input type="hidden" name="q3_visual" id="nf_q3_visual">
+<input type="hidden" name="q3_prompt" id="nf_q3_prompt">
+<input type="hidden" name="q3_teacherSupportWhite" id="nf_q3_teacherSupportWhite">
+<input type="hidden" name="q3_teacherSupportOrange" id="nf_q3_teacherSupportOrange">
+<input type="hidden" name="q3_teacherSupportGrey" id="nf_q3_teacherSupportGrey">
+<input type="hidden" name="q3_teacherSupportTotal" id="nf_q3_teacherSupportTotal">
+<input type="hidden" name="q3_teacherSupportUsed" id="nf_q3_teacherSupportUsed">
+<input type="hidden" name="q3_lastTeacherSupport" id="nf_q3_lastTeacherSupport">
+<input type="hidden" name="q3_supportBeforeCheck" id="nf_q3_supportBeforeCheck">
+<input type="hidden" name="q3_supportAfterCheck" id="nf_q3_supportAfterCheck">
+<input type="hidden" name="q3_teacherSupportLog" id="nf_q3_teacherSupportLog">
+<input type="hidden" name="q4_answer" id="nf_q4_answer">
+<input type="hidden" name="q4_correctAnswer" id="nf_q4_correctAnswer">
+<input type="hidden" name="q4_attempts" id="nf_q4_attempts">
+<input type="hidden" name="q4_selfCorrections" id="nf_q4_selfCorrections">
+<input type="hidden" name="q4_firstTryCorrect" id="nf_q4_firstTryCorrect">
+<input type="hidden" name="q4_correct" id="nf_q4_correct">
+<input type="hidden" name="q4_attempted" id="nf_q4_attempted">
+<input type="hidden" name="q4_page" id="nf_q4_page">
+<input type="hidden" name="q4_item" id="nf_q4_item">
+<input type="hidden" name="q4_skill" id="nf_q4_skill">
+<input type="hidden" name="q4_visual" id="nf_q4_visual">
+<input type="hidden" name="q4_prompt" id="nf_q4_prompt">
+<input type="hidden" name="q4_teacherSupportWhite" id="nf_q4_teacherSupportWhite">
+<input type="hidden" name="q4_teacherSupportOrange" id="nf_q4_teacherSupportOrange">
+<input type="hidden" name="q4_teacherSupportGrey" id="nf_q4_teacherSupportGrey">
+<input type="hidden" name="q4_teacherSupportTotal" id="nf_q4_teacherSupportTotal">
+<input type="hidden" name="q4_teacherSupportUsed" id="nf_q4_teacherSupportUsed">
+<input type="hidden" name="q4_lastTeacherSupport" id="nf_q4_lastTeacherSupport">
+<input type="hidden" name="q4_supportBeforeCheck" id="nf_q4_supportBeforeCheck">
+<input type="hidden" name="q4_supportAfterCheck" id="nf_q4_supportAfterCheck">
+<input type="hidden" name="q4_teacherSupportLog" id="nf_q4_teacherSupportLog">
+<input type="hidden" name="q5_answer" id="nf_q5_answer">
+<input type="hidden" name="q5_correctAnswer" id="nf_q5_correctAnswer">
+<input type="hidden" name="q5_attempts" id="nf_q5_attempts">
+<input type="hidden" name="q5_selfCorrections" id="nf_q5_selfCorrections">
+<input type="hidden" name="q5_firstTryCorrect" id="nf_q5_firstTryCorrect">
+<input type="hidden" name="q5_correct" id="nf_q5_correct">
+<input type="hidden" name="q5_attempted" id="nf_q5_attempted">
+<input type="hidden" name="q5_page" id="nf_q5_page">
+<input type="hidden" name="q5_item" id="nf_q5_item">
+<input type="hidden" name="q5_skill" id="nf_q5_skill">
+<input type="hidden" name="q5_visual" id="nf_q5_visual">
+<input type="hidden" name="q5_prompt" id="nf_q5_prompt">
+<input type="hidden" name="q5_teacherSupportWhite" id="nf_q5_teacherSupportWhite">
+<input type="hidden" name="q5_teacherSupportOrange" id="nf_q5_teacherSupportOrange">
+<input type="hidden" name="q5_teacherSupportGrey" id="nf_q5_teacherSupportGrey">
+<input type="hidden" name="q5_teacherSupportTotal" id="nf_q5_teacherSupportTotal">
+<input type="hidden" name="q5_teacherSupportUsed" id="nf_q5_teacherSupportUsed">
+<input type="hidden" name="q5_lastTeacherSupport" id="nf_q5_lastTeacherSupport">
+<input type="hidden" name="q5_supportBeforeCheck" id="nf_q5_supportBeforeCheck">
+<input type="hidden" name="q5_supportAfterCheck" id="nf_q5_supportAfterCheck">
+<input type="hidden" name="q5_teacherSupportLog" id="nf_q5_teacherSupportLog">
+<input type="hidden" name="q6_answer" id="nf_q6_answer">
+<input type="hidden" name="q6_correctAnswer" id="nf_q6_correctAnswer">
+<input type="hidden" name="q6_attempts" id="nf_q6_attempts">
+<input type="hidden" name="q6_selfCorrections" id="nf_q6_selfCorrections">
+<input type="hidden" name="q6_firstTryCorrect" id="nf_q6_firstTryCorrect">
+<input type="hidden" name="q6_correct" id="nf_q6_correct">
+<input type="hidden" name="q6_attempted" id="nf_q6_attempted">
+<input type="hidden" name="q6_page" id="nf_q6_page">
+<input type="hidden" name="q6_item" id="nf_q6_item">
+<input type="hidden" name="q6_skill" id="nf_q6_skill">
+<input type="hidden" name="q6_visual" id="nf_q6_visual">
+<input type="hidden" name="q6_prompt" id="nf_q6_prompt">
+<input type="hidden" name="q6_teacherSupportWhite" id="nf_q6_teacherSupportWhite">
+<input type="hidden" name="q6_teacherSupportOrange" id="nf_q6_teacherSupportOrange">
+<input type="hidden" name="q6_teacherSupportGrey" id="nf_q6_teacherSupportGrey">
+<input type="hidden" name="q6_teacherSupportTotal" id="nf_q6_teacherSupportTotal">
+<input type="hidden" name="q6_teacherSupportUsed" id="nf_q6_teacherSupportUsed">
+<input type="hidden" name="q6_lastTeacherSupport" id="nf_q6_lastTeacherSupport">
+<input type="hidden" name="q6_supportBeforeCheck" id="nf_q6_supportBeforeCheck">
+<input type="hidden" name="q6_supportAfterCheck" id="nf_q6_supportAfterCheck">
+<input type="hidden" name="q6_teacherSupportLog" id="nf_q6_teacherSupportLog">
+<input type="hidden" name="q7_answer" id="nf_q7_answer">
+<input type="hidden" name="q7_correctAnswer" id="nf_q7_correctAnswer">
+<input type="hidden" name="q7_attempts" id="nf_q7_attempts">
+<input type="hidden" name="q7_selfCorrections" id="nf_q7_selfCorrections">
+<input type="hidden" name="q7_firstTryCorrect" id="nf_q7_firstTryCorrect">
+<input type="hidden" name="q7_correct" id="nf_q7_correct">
+<input type="hidden" name="q7_attempted" id="nf_q7_attempted">
+<input type="hidden" name="q7_page" id="nf_q7_page">
+<input type="hidden" name="q7_item" id="nf_q7_item">
+<input type="hidden" name="q7_skill" id="nf_q7_skill">
+<input type="hidden" name="q7_visual" id="nf_q7_visual">
+<input type="hidden" name="q7_prompt" id="nf_q7_prompt">
+<input type="hidden" name="q7_teacherSupportWhite" id="nf_q7_teacherSupportWhite">
+<input type="hidden" name="q7_teacherSupportOrange" id="nf_q7_teacherSupportOrange">
+<input type="hidden" name="q7_teacherSupportGrey" id="nf_q7_teacherSupportGrey">
+<input type="hidden" name="q7_teacherSupportTotal" id="nf_q7_teacherSupportTotal">
+<input type="hidden" name="q7_teacherSupportUsed" id="nf_q7_teacherSupportUsed">
+<input type="hidden" name="q7_lastTeacherSupport" id="nf_q7_lastTeacherSupport">
+<input type="hidden" name="q7_supportBeforeCheck" id="nf_q7_supportBeforeCheck">
+<input type="hidden" name="q7_supportAfterCheck" id="nf_q7_supportAfterCheck">
+<input type="hidden" name="q7_teacherSupportLog" id="nf_q7_teacherSupportLog">
+<input type="hidden" name="q8_answer" id="nf_q8_answer">
+<input type="hidden" name="q8_correctAnswer" id="nf_q8_correctAnswer">
+<input type="hidden" name="q8_attempts" id="nf_q8_attempts">
+<input type="hidden" name="q8_selfCorrections" id="nf_q8_selfCorrections">
+<input type="hidden" name="q8_firstTryCorrect" id="nf_q8_firstTryCorrect">
+<input type="hidden" name="q8_correct" id="nf_q8_correct">
+<input type="hidden" name="q8_attempted" id="nf_q8_attempted">
+<input type="hidden" name="q8_page" id="nf_q8_page">
+<input type="hidden" name="q8_item" id="nf_q8_item">
+<input type="hidden" name="q8_skill" id="nf_q8_skill">
+<input type="hidden" name="q8_visual" id="nf_q8_visual">
+<input type="hidden" name="q8_prompt" id="nf_q8_prompt">
+<input type="hidden" name="q8_teacherSupportWhite" id="nf_q8_teacherSupportWhite">
+<input type="hidden" name="q8_teacherSupportOrange" id="nf_q8_teacherSupportOrange">
+<input type="hidden" name="q8_teacherSupportGrey" id="nf_q8_teacherSupportGrey">
+<input type="hidden" name="q8_teacherSupportTotal" id="nf_q8_teacherSupportTotal">
+<input type="hidden" name="q8_teacherSupportUsed" id="nf_q8_teacherSupportUsed">
+<input type="hidden" name="q8_lastTeacherSupport" id="nf_q8_lastTeacherSupport">
+<input type="hidden" name="q8_supportBeforeCheck" id="nf_q8_supportBeforeCheck">
+<input type="hidden" name="q8_supportAfterCheck" id="nf_q8_supportAfterCheck">
+<input type="hidden" name="q8_teacherSupportLog" id="nf_q8_teacherSupportLog">
+<input type="hidden" name="q9_answer" id="nf_q9_answer">
+<input type="hidden" name="q9_correctAnswer" id="nf_q9_correctAnswer">
+<input type="hidden" name="q9_attempts" id="nf_q9_attempts">
+<input type="hidden" name="q9_selfCorrections" id="nf_q9_selfCorrections">
+<input type="hidden" name="q9_firstTryCorrect" id="nf_q9_firstTryCorrect">
+<input type="hidden" name="q9_correct" id="nf_q9_correct">
+<input type="hidden" name="q9_attempted" id="nf_q9_attempted">
+<input type="hidden" name="q9_page" id="nf_q9_page">
+<input type="hidden" name="q9_item" id="nf_q9_item">
+<input type="hidden" name="q9_skill" id="nf_q9_skill">
+<input type="hidden" name="q9_visual" id="nf_q9_visual">
+<input type="hidden" name="q9_prompt" id="nf_q9_prompt">
+<input type="hidden" name="q9_teacherSupportWhite" id="nf_q9_teacherSupportWhite">
+<input type="hidden" name="q9_teacherSupportOrange" id="nf_q9_teacherSupportOrange">
+<input type="hidden" name="q9_teacherSupportGrey" id="nf_q9_teacherSupportGrey">
+<input type="hidden" name="q9_teacherSupportTotal" id="nf_q9_teacherSupportTotal">
+<input type="hidden" name="q9_teacherSupportUsed" id="nf_q9_teacherSupportUsed">
+<input type="hidden" name="q9_lastTeacherSupport" id="nf_q9_lastTeacherSupport">
+<input type="hidden" name="q9_supportBeforeCheck" id="nf_q9_supportBeforeCheck">
+<input type="hidden" name="q9_supportAfterCheck" id="nf_q9_supportAfterCheck">
+<input type="hidden" name="q9_teacherSupportLog" id="nf_q9_teacherSupportLog">
+<input type="hidden" name="q10_answer" id="nf_q10_answer">
+<input type="hidden" name="q10_correctAnswer" id="nf_q10_correctAnswer">
+<input type="hidden" name="q10_attempts" id="nf_q10_attempts">
+<input type="hidden" name="q10_selfCorrections" id="nf_q10_selfCorrections">
+<input type="hidden" name="q10_firstTryCorrect" id="nf_q10_firstTryCorrect">
+<input type="hidden" name="q10_correct" id="nf_q10_correct">
+<input type="hidden" name="q10_attempted" id="nf_q10_attempted">
+<input type="hidden" name="q10_page" id="nf_q10_page">
+<input type="hidden" name="q10_item" id="nf_q10_item">
+<input type="hidden" name="q10_skill" id="nf_q10_skill">
+<input type="hidden" name="q10_visual" id="nf_q10_visual">
+<input type="hidden" name="q10_prompt" id="nf_q10_prompt">
+<input type="hidden" name="q10_teacherSupportWhite" id="nf_q10_teacherSupportWhite">
+<input type="hidden" name="q10_teacherSupportOrange" id="nf_q10_teacherSupportOrange">
+<input type="hidden" name="q10_teacherSupportGrey" id="nf_q10_teacherSupportGrey">
+<input type="hidden" name="q10_teacherSupportTotal" id="nf_q10_teacherSupportTotal">
+<input type="hidden" name="q10_teacherSupportUsed" id="nf_q10_teacherSupportUsed">
+<input type="hidden" name="q10_lastTeacherSupport" id="nf_q10_lastTeacherSupport">
+<input type="hidden" name="q10_supportBeforeCheck" id="nf_q10_supportBeforeCheck">
+<input type="hidden" name="q10_supportAfterCheck" id="nf_q10_supportAfterCheck">
+<input type="hidden" name="q10_teacherSupportLog" id="nf_q10_teacherSupportLog">
+<input type="hidden" name="q11_answer" id="nf_q11_answer">
+<input type="hidden" name="q11_correctAnswer" id="nf_q11_correctAnswer">
+<input type="hidden" name="q11_attempts" id="nf_q11_attempts">
+<input type="hidden" name="q11_selfCorrections" id="nf_q11_selfCorrections">
+<input type="hidden" name="q11_firstTryCorrect" id="nf_q11_firstTryCorrect">
+<input type="hidden" name="q11_correct" id="nf_q11_correct">
+<input type="hidden" name="q11_attempted" id="nf_q11_attempted">
+<input type="hidden" name="q11_page" id="nf_q11_page">
+<input type="hidden" name="q11_item" id="nf_q11_item">
+<input type="hidden" name="q11_skill" id="nf_q11_skill">
+<input type="hidden" name="q11_visual" id="nf_q11_visual">
+<input type="hidden" name="q11_prompt" id="nf_q11_prompt">
+<input type="hidden" name="q11_teacherSupportWhite" id="nf_q11_teacherSupportWhite">
+<input type="hidden" name="q11_teacherSupportOrange" id="nf_q11_teacherSupportOrange">
+<input type="hidden" name="q11_teacherSupportGrey" id="nf_q11_teacherSupportGrey">
+<input type="hidden" name="q11_teacherSupportTotal" id="nf_q11_teacherSupportTotal">
+<input type="hidden" name="q11_teacherSupportUsed" id="nf_q11_teacherSupportUsed">
+<input type="hidden" name="q11_lastTeacherSupport" id="nf_q11_lastTeacherSupport">
+<input type="hidden" name="q11_supportBeforeCheck" id="nf_q11_supportBeforeCheck">
+<input type="hidden" name="q11_supportAfterCheck" id="nf_q11_supportAfterCheck">
+<input type="hidden" name="q11_teacherSupportLog" id="nf_q11_teacherSupportLog">
+<input type="hidden" name="q12_answer" id="nf_q12_answer">
+<input type="hidden" name="q12_correctAnswer" id="nf_q12_correctAnswer">
+<input type="hidden" name="q12_attempts" id="nf_q12_attempts">
+<input type="hidden" name="q12_selfCorrections" id="nf_q12_selfCorrections">
+<input type="hidden" name="q12_firstTryCorrect" id="nf_q12_firstTryCorrect">
+<input type="hidden" name="q12_correct" id="nf_q12_correct">
+<input type="hidden" name="q12_attempted" id="nf_q12_attempted">
+<input type="hidden" name="q12_page" id="nf_q12_page">
+<input type="hidden" name="q12_item" id="nf_q12_item">
+<input type="hidden" name="q12_skill" id="nf_q12_skill">
+<input type="hidden" name="q12_visual" id="nf_q12_visual">
+<input type="hidden" name="q12_prompt" id="nf_q12_prompt">
+<input type="hidden" name="q12_teacherSupportWhite" id="nf_q12_teacherSupportWhite">
+<input type="hidden" name="q12_teacherSupportOrange" id="nf_q12_teacherSupportOrange">
+<input type="hidden" name="q12_teacherSupportGrey" id="nf_q12_teacherSupportGrey">
+<input type="hidden" name="q12_teacherSupportTotal" id="nf_q12_teacherSupportTotal">
+<input type="hidden" name="q12_teacherSupportUsed" id="nf_q12_teacherSupportUsed">
+<input type="hidden" name="q12_lastTeacherSupport" id="nf_q12_lastTeacherSupport">
+<input type="hidden" name="q12_supportBeforeCheck" id="nf_q12_supportBeforeCheck">
+<input type="hidden" name="q12_supportAfterCheck" id="nf_q12_supportAfterCheck">
+<input type="hidden" name="q12_teacherSupportLog" id="nf_q12_teacherSupportLog">
+<input type="hidden" name="q13_answer" id="nf_q13_answer">
+<input type="hidden" name="q13_correctAnswer" id="nf_q13_correctAnswer">
+<input type="hidden" name="q13_attempts" id="nf_q13_attempts">
+<input type="hidden" name="q13_selfCorrections" id="nf_q13_selfCorrections">
+<input type="hidden" name="q13_firstTryCorrect" id="nf_q13_firstTryCorrect">
+<input type="hidden" name="q13_correct" id="nf_q13_correct">
+<input type="hidden" name="q13_attempted" id="nf_q13_attempted">
+<input type="hidden" name="q13_page" id="nf_q13_page">
+<input type="hidden" name="q13_item" id="nf_q13_item">
+<input type="hidden" name="q13_skill" id="nf_q13_skill">
+<input type="hidden" name="q13_visual" id="nf_q13_visual">
+<input type="hidden" name="q13_prompt" id="nf_q13_prompt">
+<input type="hidden" name="q13_teacherSupportWhite" id="nf_q13_teacherSupportWhite">
+<input type="hidden" name="q13_teacherSupportOrange" id="nf_q13_teacherSupportOrange">
+<input type="hidden" name="q13_teacherSupportGrey" id="nf_q13_teacherSupportGrey">
+<input type="hidden" name="q13_teacherSupportTotal" id="nf_q13_teacherSupportTotal">
+<input type="hidden" name="q13_teacherSupportUsed" id="nf_q13_teacherSupportUsed">
+<input type="hidden" name="q13_lastTeacherSupport" id="nf_q13_lastTeacherSupport">
+<input type="hidden" name="q13_supportBeforeCheck" id="nf_q13_supportBeforeCheck">
+<input type="hidden" name="q13_supportAfterCheck" id="nf_q13_supportAfterCheck">
+<input type="hidden" name="q13_teacherSupportLog" id="nf_q13_teacherSupportLog">
+<input type="hidden" name="q14_answer" id="nf_q14_answer">
+<input type="hidden" name="q14_correctAnswer" id="nf_q14_correctAnswer">
+<input type="hidden" name="q14_attempts" id="nf_q14_attempts">
+<input type="hidden" name="q14_selfCorrections" id="nf_q14_selfCorrections">
+<input type="hidden" name="q14_firstTryCorrect" id="nf_q14_firstTryCorrect">
+<input type="hidden" name="q14_correct" id="nf_q14_correct">
+<input type="hidden" name="q14_attempted" id="nf_q14_attempted">
+<input type="hidden" name="q14_page" id="nf_q14_page">
+<input type="hidden" name="q14_item" id="nf_q14_item">
+<input type="hidden" name="q14_skill" id="nf_q14_skill">
+<input type="hidden" name="q14_visual" id="nf_q14_visual">
+<input type="hidden" name="q14_prompt" id="nf_q14_prompt">
+<input type="hidden" name="q14_teacherSupportWhite" id="nf_q14_teacherSupportWhite">
+<input type="hidden" name="q14_teacherSupportOrange" id="nf_q14_teacherSupportOrange">
+<input type="hidden" name="q14_teacherSupportGrey" id="nf_q14_teacherSupportGrey">
+<input type="hidden" name="q14_teacherSupportTotal" id="nf_q14_teacherSupportTotal">
+<input type="hidden" name="q14_teacherSupportUsed" id="nf_q14_teacherSupportUsed">
+<input type="hidden" name="q14_lastTeacherSupport" id="nf_q14_lastTeacherSupport">
+<input type="hidden" name="q14_supportBeforeCheck" id="nf_q14_supportBeforeCheck">
+<input type="hidden" name="q14_supportAfterCheck" id="nf_q14_supportAfterCheck">
+<input type="hidden" name="q14_teacherSupportLog" id="nf_q14_teacherSupportLog">
+<input type="hidden" name="q15_answer" id="nf_q15_answer">
+<input type="hidden" name="q15_correctAnswer" id="nf_q15_correctAnswer">
+<input type="hidden" name="q15_attempts" id="nf_q15_attempts">
+<input type="hidden" name="q15_selfCorrections" id="nf_q15_selfCorrections">
+<input type="hidden" name="q15_firstTryCorrect" id="nf_q15_firstTryCorrect">
+<input type="hidden" name="q15_correct" id="nf_q15_correct">
+<input type="hidden" name="q15_attempted" id="nf_q15_attempted">
+<input type="hidden" name="q15_page" id="nf_q15_page">
+<input type="hidden" name="q15_item" id="nf_q15_item">
+<input type="hidden" name="q15_skill" id="nf_q15_skill">
+<input type="hidden" name="q15_visual" id="nf_q15_visual">
+<input type="hidden" name="q15_prompt" id="nf_q15_prompt">
+<input type="hidden" name="q15_teacherSupportWhite" id="nf_q15_teacherSupportWhite">
+<input type="hidden" name="q15_teacherSupportOrange" id="nf_q15_teacherSupportOrange">
+<input type="hidden" name="q15_teacherSupportGrey" id="nf_q15_teacherSupportGrey">
+<input type="hidden" name="q15_teacherSupportTotal" id="nf_q15_teacherSupportTotal">
+<input type="hidden" name="q15_teacherSupportUsed" id="nf_q15_teacherSupportUsed">
+<input type="hidden" name="q15_lastTeacherSupport" id="nf_q15_lastTeacherSupport">
+<input type="hidden" name="q15_supportBeforeCheck" id="nf_q15_supportBeforeCheck">
+<input type="hidden" name="q15_supportAfterCheck" id="nf_q15_supportAfterCheck">
+<input type="hidden" name="q15_teacherSupportLog" id="nf_q15_teacherSupportLog">
+<input type="hidden" name="q16_answer" id="nf_q16_answer">
+<input type="hidden" name="q16_correctAnswer" id="nf_q16_correctAnswer">
+<input type="hidden" name="q16_attempts" id="nf_q16_attempts">
+<input type="hidden" name="q16_selfCorrections" id="nf_q16_selfCorrections">
+<input type="hidden" name="q16_firstTryCorrect" id="nf_q16_firstTryCorrect">
+<input type="hidden" name="q16_correct" id="nf_q16_correct">
+<input type="hidden" name="q16_attempted" id="nf_q16_attempted">
+<input type="hidden" name="q16_page" id="nf_q16_page">
+<input type="hidden" name="q16_item" id="nf_q16_item">
+<input type="hidden" name="q16_skill" id="nf_q16_skill">
+<input type="hidden" name="q16_visual" id="nf_q16_visual">
+<input type="hidden" name="q16_prompt" id="nf_q16_prompt">
+<input type="hidden" name="q16_teacherSupportWhite" id="nf_q16_teacherSupportWhite">
+<input type="hidden" name="q16_teacherSupportOrange" id="nf_q16_teacherSupportOrange">
+<input type="hidden" name="q16_teacherSupportGrey" id="nf_q16_teacherSupportGrey">
+<input type="hidden" name="q16_teacherSupportTotal" id="nf_q16_teacherSupportTotal">
+<input type="hidden" name="q16_teacherSupportUsed" id="nf_q16_teacherSupportUsed">
+<input type="hidden" name="q16_lastTeacherSupport" id="nf_q16_lastTeacherSupport">
+<input type="hidden" name="q16_supportBeforeCheck" id="nf_q16_supportBeforeCheck">
+<input type="hidden" name="q16_supportAfterCheck" id="nf_q16_supportAfterCheck">
+<input type="hidden" name="q16_teacherSupportLog" id="nf_q16_teacherSupportLog">
+<input type="hidden" name="q17_answer" id="nf_q17_answer">
+<input type="hidden" name="q17_correctAnswer" id="nf_q17_correctAnswer">
+<input type="hidden" name="q17_attempts" id="nf_q17_attempts">
+<input type="hidden" name="q17_selfCorrections" id="nf_q17_selfCorrections">
+<input type="hidden" name="q17_firstTryCorrect" id="nf_q17_firstTryCorrect">
+<input type="hidden" name="q17_correct" id="nf_q17_correct">
+<input type="hidden" name="q17_attempted" id="nf_q17_attempted">
+<input type="hidden" name="q17_page" id="nf_q17_page">
+<input type="hidden" name="q17_item" id="nf_q17_item">
+<input type="hidden" name="q17_skill" id="nf_q17_skill">
+<input type="hidden" name="q17_visual" id="nf_q17_visual">
+<input type="hidden" name="q17_prompt" id="nf_q17_prompt">
+<input type="hidden" name="q17_teacherSupportWhite" id="nf_q17_teacherSupportWhite">
+<input type="hidden" name="q17_teacherSupportOrange" id="nf_q17_teacherSupportOrange">
+<input type="hidden" name="q17_teacherSupportGrey" id="nf_q17_teacherSupportGrey">
+<input type="hidden" name="q17_teacherSupportTotal" id="nf_q17_teacherSupportTotal">
+<input type="hidden" name="q17_teacherSupportUsed" id="nf_q17_teacherSupportUsed">
+<input type="hidden" name="q17_lastTeacherSupport" id="nf_q17_lastTeacherSupport">
+<input type="hidden" name="q17_supportBeforeCheck" id="nf_q17_supportBeforeCheck">
+<input type="hidden" name="q17_supportAfterCheck" id="nf_q17_supportAfterCheck">
+<input type="hidden" name="q17_teacherSupportLog" id="nf_q17_teacherSupportLog">
+<input type="hidden" name="q18_answer" id="nf_q18_answer">
+<input type="hidden" name="q18_correctAnswer" id="nf_q18_correctAnswer">
+<input type="hidden" name="q18_attempts" id="nf_q18_attempts">
+<input type="hidden" name="q18_selfCorrections" id="nf_q18_selfCorrections">
+<input type="hidden" name="q18_firstTryCorrect" id="nf_q18_firstTryCorrect">
+<input type="hidden" name="q18_correct" id="nf_q18_correct">
+<input type="hidden" name="q18_attempted" id="nf_q18_attempted">
+<input type="hidden" name="q18_page" id="nf_q18_page">
+<input type="hidden" name="q18_item" id="nf_q18_item">
+<input type="hidden" name="q18_skill" id="nf_q18_skill">
+<input type="hidden" name="q18_visual" id="nf_q18_visual">
+<input type="hidden" name="q18_prompt" id="nf_q18_prompt">
+<input type="hidden" name="q18_teacherSupportWhite" id="nf_q18_teacherSupportWhite">
+<input type="hidden" name="q18_teacherSupportOrange" id="nf_q18_teacherSupportOrange">
+<input type="hidden" name="q18_teacherSupportGrey" id="nf_q18_teacherSupportGrey">
+<input type="hidden" name="q18_teacherSupportTotal" id="nf_q18_teacherSupportTotal">
+<input type="hidden" name="q18_teacherSupportUsed" id="nf_q18_teacherSupportUsed">
+<input type="hidden" name="q18_lastTeacherSupport" id="nf_q18_lastTeacherSupport">
+<input type="hidden" name="q18_supportBeforeCheck" id="nf_q18_supportBeforeCheck">
+<input type="hidden" name="q18_supportAfterCheck" id="nf_q18_supportAfterCheck">
+<input type="hidden" name="q18_teacherSupportLog" id="nf_q18_teacherSupportLog">
+<input type="hidden" name="q19_answer" id="nf_q19_answer">
+<input type="hidden" name="q19_correctAnswer" id="nf_q19_correctAnswer">
+<input type="hidden" name="q19_attempts" id="nf_q19_attempts">
+<input type="hidden" name="q19_selfCorrections" id="nf_q19_selfCorrections">
+<input type="hidden" name="q19_firstTryCorrect" id="nf_q19_firstTryCorrect">
+<input type="hidden" name="q19_correct" id="nf_q19_correct">
+<input type="hidden" name="q19_attempted" id="nf_q19_attempted">
+<input type="hidden" name="q19_page" id="nf_q19_page">
+<input type="hidden" name="q19_item" id="nf_q19_item">
+<input type="hidden" name="q19_skill" id="nf_q19_skill">
+<input type="hidden" name="q19_visual" id="nf_q19_visual">
+<input type="hidden" name="q19_prompt" id="nf_q19_prompt">
+<input type="hidden" name="q19_teacherSupportWhite" id="nf_q19_teacherSupportWhite">
+<input type="hidden" name="q19_teacherSupportOrange" id="nf_q19_teacherSupportOrange">
+<input type="hidden" name="q19_teacherSupportGrey" id="nf_q19_teacherSupportGrey">
+<input type="hidden" name="q19_teacherSupportTotal" id="nf_q19_teacherSupportTotal">
+<input type="hidden" name="q19_teacherSupportUsed" id="nf_q19_teacherSupportUsed">
+<input type="hidden" name="q19_lastTeacherSupport" id="nf_q19_lastTeacherSupport">
+<input type="hidden" name="q19_supportBeforeCheck" id="nf_q19_supportBeforeCheck">
+<input type="hidden" name="q19_supportAfterCheck" id="nf_q19_supportAfterCheck">
+<input type="hidden" name="q19_teacherSupportLog" id="nf_q19_teacherSupportLog">
+<input type="hidden" name="q20_answer" id="nf_q20_answer">
+<input type="hidden" name="q20_correctAnswer" id="nf_q20_correctAnswer">
+<input type="hidden" name="q20_attempts" id="nf_q20_attempts">
+<input type="hidden" name="q20_selfCorrections" id="nf_q20_selfCorrections">
+<input type="hidden" name="q20_firstTryCorrect" id="nf_q20_firstTryCorrect">
+<input type="hidden" name="q20_correct" id="nf_q20_correct">
+<input type="hidden" name="q20_attempted" id="nf_q20_attempted">
+<input type="hidden" name="q20_page" id="nf_q20_page">
+<input type="hidden" name="q20_item" id="nf_q20_item">
+<input type="hidden" name="q20_skill" id="nf_q20_skill">
+<input type="hidden" name="q20_visual" id="nf_q20_visual">
+<input type="hidden" name="q20_prompt" id="nf_q20_prompt">
+<input type="hidden" name="q20_teacherSupportWhite" id="nf_q20_teacherSupportWhite">
+<input type="hidden" name="q20_teacherSupportOrange" id="nf_q20_teacherSupportOrange">
+<input type="hidden" name="q20_teacherSupportGrey" id="nf_q20_teacherSupportGrey">
+<input type="hidden" name="q20_teacherSupportTotal" id="nf_q20_teacherSupportTotal">
+<input type="hidden" name="q20_teacherSupportUsed" id="nf_q20_teacherSupportUsed">
+<input type="hidden" name="q20_lastTeacherSupport" id="nf_q20_lastTeacherSupport">
+<input type="hidden" name="q20_supportBeforeCheck" id="nf_q20_supportBeforeCheck">
+<input type="hidden" name="q20_supportAfterCheck" id="nf_q20_supportAfterCheck">
+<input type="hidden" name="q20_teacherSupportLog" id="nf_q20_teacherSupportLog">
+<input type="hidden" name="q21_answer" id="nf_q21_answer">
+<input type="hidden" name="q21_correctAnswer" id="nf_q21_correctAnswer">
+<input type="hidden" name="q21_attempts" id="nf_q21_attempts">
+<input type="hidden" name="q21_selfCorrections" id="nf_q21_selfCorrections">
+<input type="hidden" name="q21_firstTryCorrect" id="nf_q21_firstTryCorrect">
+<input type="hidden" name="q21_correct" id="nf_q21_correct">
+<input type="hidden" name="q21_attempted" id="nf_q21_attempted">
+<input type="hidden" name="q21_page" id="nf_q21_page">
+<input type="hidden" name="q21_item" id="nf_q21_item">
+<input type="hidden" name="q21_skill" id="nf_q21_skill">
+<input type="hidden" name="q21_visual" id="nf_q21_visual">
+<input type="hidden" name="q21_prompt" id="nf_q21_prompt">
+<input type="hidden" name="q21_teacherSupportWhite" id="nf_q21_teacherSupportWhite">
+<input type="hidden" name="q21_teacherSupportOrange" id="nf_q21_teacherSupportOrange">
+<input type="hidden" name="q21_teacherSupportGrey" id="nf_q21_teacherSupportGrey">
+<input type="hidden" name="q21_teacherSupportTotal" id="nf_q21_teacherSupportTotal">
+<input type="hidden" name="q21_teacherSupportUsed" id="nf_q21_teacherSupportUsed">
+<input type="hidden" name="q21_lastTeacherSupport" id="nf_q21_lastTeacherSupport">
+<input type="hidden" name="q21_supportBeforeCheck" id="nf_q21_supportBeforeCheck">
+<input type="hidden" name="q21_supportAfterCheck" id="nf_q21_supportAfterCheck">
+<input type="hidden" name="q21_teacherSupportLog" id="nf_q21_teacherSupportLog">
+<input type="hidden" name="q22_answer" id="nf_q22_answer">
+<input type="hidden" name="q22_correctAnswer" id="nf_q22_correctAnswer">
+<input type="hidden" name="q22_attempts" id="nf_q22_attempts">
+<input type="hidden" name="q22_selfCorrections" id="nf_q22_selfCorrections">
+<input type="hidden" name="q22_firstTryCorrect" id="nf_q22_firstTryCorrect">
+<input type="hidden" name="q22_correct" id="nf_q22_correct">
+<input type="hidden" name="q22_attempted" id="nf_q22_attempted">
+<input type="hidden" name="q22_page" id="nf_q22_page">
+<input type="hidden" name="q22_item" id="nf_q22_item">
+<input type="hidden" name="q22_skill" id="nf_q22_skill">
+<input type="hidden" name="q22_visual" id="nf_q22_visual">
+<input type="hidden" name="q22_prompt" id="nf_q22_prompt">
+<input type="hidden" name="q22_teacherSupportWhite" id="nf_q22_teacherSupportWhite">
+<input type="hidden" name="q22_teacherSupportOrange" id="nf_q22_teacherSupportOrange">
+<input type="hidden" name="q22_teacherSupportGrey" id="nf_q22_teacherSupportGrey">
+<input type="hidden" name="q22_teacherSupportTotal" id="nf_q22_teacherSupportTotal">
+<input type="hidden" name="q22_teacherSupportUsed" id="nf_q22_teacherSupportUsed">
+<input type="hidden" name="q22_lastTeacherSupport" id="nf_q22_lastTeacherSupport">
+<input type="hidden" name="q22_supportBeforeCheck" id="nf_q22_supportBeforeCheck">
+<input type="hidden" name="q22_supportAfterCheck" id="nf_q22_supportAfterCheck">
+<input type="hidden" name="q22_teacherSupportLog" id="nf_q22_teacherSupportLog">
+<input type="hidden" name="q23_answer" id="nf_q23_answer">
+<input type="hidden" name="q23_correctAnswer" id="nf_q23_correctAnswer">
+<input type="hidden" name="q23_attempts" id="nf_q23_attempts">
+<input type="hidden" name="q23_selfCorrections" id="nf_q23_selfCorrections">
+<input type="hidden" name="q23_firstTryCorrect" id="nf_q23_firstTryCorrect">
+<input type="hidden" name="q23_correct" id="nf_q23_correct">
+<input type="hidden" name="q23_attempted" id="nf_q23_attempted">
+<input type="hidden" name="q23_page" id="nf_q23_page">
+<input type="hidden" name="q23_item" id="nf_q23_item">
+<input type="hidden" name="q23_skill" id="nf_q23_skill">
+<input type="hidden" name="q23_visual" id="nf_q23_visual">
+<input type="hidden" name="q23_prompt" id="nf_q23_prompt">
+<input type="hidden" name="q23_teacherSupportWhite" id="nf_q23_teacherSupportWhite">
+<input type="hidden" name="q23_teacherSupportOrange" id="nf_q23_teacherSupportOrange">
+<input type="hidden" name="q23_teacherSupportGrey" id="nf_q23_teacherSupportGrey">
+<input type="hidden" name="q23_teacherSupportTotal" id="nf_q23_teacherSupportTotal">
+<input type="hidden" name="q23_teacherSupportUsed" id="nf_q23_teacherSupportUsed">
+<input type="hidden" name="q23_lastTeacherSupport" id="nf_q23_lastTeacherSupport">
+<input type="hidden" name="q23_supportBeforeCheck" id="nf_q23_supportBeforeCheck">
+<input type="hidden" name="q23_supportAfterCheck" id="nf_q23_supportAfterCheck">
+<input type="hidden" name="q23_teacherSupportLog" id="nf_q23_teacherSupportLog">
+<input type="hidden" name="q24_answer" id="nf_q24_answer">
+<input type="hidden" name="q24_correctAnswer" id="nf_q24_correctAnswer">
+<input type="hidden" name="q24_attempts" id="nf_q24_attempts">
+<input type="hidden" name="q24_selfCorrections" id="nf_q24_selfCorrections">
+<input type="hidden" name="q24_firstTryCorrect" id="nf_q24_firstTryCorrect">
+<input type="hidden" name="q24_correct" id="nf_q24_correct">
+<input type="hidden" name="q24_attempted" id="nf_q24_attempted">
+<input type="hidden" name="q24_page" id="nf_q24_page">
+<input type="hidden" name="q24_item" id="nf_q24_item">
+<input type="hidden" name="q24_skill" id="nf_q24_skill">
+<input type="hidden" name="q24_visual" id="nf_q24_visual">
+<input type="hidden" name="q24_prompt" id="nf_q24_prompt">
+<input type="hidden" name="q24_teacherSupportWhite" id="nf_q24_teacherSupportWhite">
+<input type="hidden" name="q24_teacherSupportOrange" id="nf_q24_teacherSupportOrange">
+<input type="hidden" name="q24_teacherSupportGrey" id="nf_q24_teacherSupportGrey">
+<input type="hidden" name="q24_teacherSupportTotal" id="nf_q24_teacherSupportTotal">
+<input type="hidden" name="q24_teacherSupportUsed" id="nf_q24_teacherSupportUsed">
+<input type="hidden" name="q24_lastTeacherSupport" id="nf_q24_lastTeacherSupport">
+<input type="hidden" name="q24_supportBeforeCheck" id="nf_q24_supportBeforeCheck">
+<input type="hidden" name="q24_supportAfterCheck" id="nf_q24_supportAfterCheck">
+<input type="hidden" name="q24_teacherSupportLog" id="nf_q24_teacherSupportLog">
+<input type="hidden" name="q25_answer" id="nf_q25_answer">
+<input type="hidden" name="q25_correctAnswer" id="nf_q25_correctAnswer">
+<input type="hidden" name="q25_attempts" id="nf_q25_attempts">
+<input type="hidden" name="q25_selfCorrections" id="nf_q25_selfCorrections">
+<input type="hidden" name="q25_firstTryCorrect" id="nf_q25_firstTryCorrect">
+<input type="hidden" name="q25_correct" id="nf_q25_correct">
+<input type="hidden" name="q25_attempted" id="nf_q25_attempted">
+<input type="hidden" name="q25_page" id="nf_q25_page">
+<input type="hidden" name="q25_item" id="nf_q25_item">
+<input type="hidden" name="q25_skill" id="nf_q25_skill">
+<input type="hidden" name="q25_visual" id="nf_q25_visual">
+<input type="hidden" name="q25_prompt" id="nf_q25_prompt">
+<input type="hidden" name="q25_teacherSupportWhite" id="nf_q25_teacherSupportWhite">
+<input type="hidden" name="q25_teacherSupportOrange" id="nf_q25_teacherSupportOrange">
+<input type="hidden" name="q25_teacherSupportGrey" id="nf_q25_teacherSupportGrey">
+<input type="hidden" name="q25_teacherSupportTotal" id="nf_q25_teacherSupportTotal">
+<input type="hidden" name="q25_teacherSupportUsed" id="nf_q25_teacherSupportUsed">
+<input type="hidden" name="q25_lastTeacherSupport" id="nf_q25_lastTeacherSupport">
+<input type="hidden" name="q25_supportBeforeCheck" id="nf_q25_supportBeforeCheck">
+<input type="hidden" name="q25_supportAfterCheck" id="nf_q25_supportAfterCheck">
+<input type="hidden" name="q25_teacherSupportLog" id="nf_q25_teacherSupportLog">
+<input type="hidden" name="q26_answer" id="nf_q26_answer">
+<input type="hidden" name="q26_correctAnswer" id="nf_q26_correctAnswer">
+<input type="hidden" name="q26_attempts" id="nf_q26_attempts">
+<input type="hidden" name="q26_selfCorrections" id="nf_q26_selfCorrections">
+<input type="hidden" name="q26_firstTryCorrect" id="nf_q26_firstTryCorrect">
+<input type="hidden" name="q26_correct" id="nf_q26_correct">
+<input type="hidden" name="q26_attempted" id="nf_q26_attempted">
+<input type="hidden" name="q26_page" id="nf_q26_page">
+<input type="hidden" name="q26_item" id="nf_q26_item">
+<input type="hidden" name="q26_skill" id="nf_q26_skill">
+<input type="hidden" name="q26_visual" id="nf_q26_visual">
+<input type="hidden" name="q26_prompt" id="nf_q26_prompt">
+<input type="hidden" name="q26_teacherSupportWhite" id="nf_q26_teacherSupportWhite">
+<input type="hidden" name="q26_teacherSupportOrange" id="nf_q26_teacherSupportOrange">
+<input type="hidden" name="q26_teacherSupportGrey" id="nf_q26_teacherSupportGrey">
+<input type="hidden" name="q26_teacherSupportTotal" id="nf_q26_teacherSupportTotal">
+<input type="hidden" name="q26_teacherSupportUsed" id="nf_q26_teacherSupportUsed">
+<input type="hidden" name="q26_lastTeacherSupport" id="nf_q26_lastTeacherSupport">
+<input type="hidden" name="q26_supportBeforeCheck" id="nf_q26_supportBeforeCheck">
+<input type="hidden" name="q26_supportAfterCheck" id="nf_q26_supportAfterCheck">
+<input type="hidden" name="q26_teacherSupportLog" id="nf_q26_teacherSupportLog">
+<input type="hidden" name="q27_answer" id="nf_q27_answer">
+<input type="hidden" name="q27_correctAnswer" id="nf_q27_correctAnswer">
+<input type="hidden" name="q27_attempts" id="nf_q27_attempts">
+<input type="hidden" name="q27_selfCorrections" id="nf_q27_selfCorrections">
+<input type="hidden" name="q27_firstTryCorrect" id="nf_q27_firstTryCorrect">
+<input type="hidden" name="q27_correct" id="nf_q27_correct">
+<input type="hidden" name="q27_attempted" id="nf_q27_attempted">
+<input type="hidden" name="q27_page" id="nf_q27_page">
+<input type="hidden" name="q27_item" id="nf_q27_item">
+<input type="hidden" name="q27_skill" id="nf_q27_skill">
+<input type="hidden" name="q27_visual" id="nf_q27_visual">
+<input type="hidden" name="q27_prompt" id="nf_q27_prompt">
+<input type="hidden" name="q27_teacherSupportWhite" id="nf_q27_teacherSupportWhite">
+<input type="hidden" name="q27_teacherSupportOrange" id="nf_q27_teacherSupportOrange">
+<input type="hidden" name="q27_teacherSupportGrey" id="nf_q27_teacherSupportGrey">
+<input type="hidden" name="q27_teacherSupportTotal" id="nf_q27_teacherSupportTotal">
+<input type="hidden" name="q27_teacherSupportUsed" id="nf_q27_teacherSupportUsed">
+<input type="hidden" name="q27_lastTeacherSupport" id="nf_q27_lastTeacherSupport">
+<input type="hidden" name="q27_supportBeforeCheck" id="nf_q27_supportBeforeCheck">
+<input type="hidden" name="q27_supportAfterCheck" id="nf_q27_supportAfterCheck">
+<input type="hidden" name="q27_teacherSupportLog" id="nf_q27_teacherSupportLog">
+<input type="hidden" name="q28_answer" id="nf_q28_answer">
+<input type="hidden" name="q28_correctAnswer" id="nf_q28_correctAnswer">
+<input type="hidden" name="q28_attempts" id="nf_q28_attempts">
+<input type="hidden" name="q28_selfCorrections" id="nf_q28_selfCorrections">
+<input type="hidden" name="q28_firstTryCorrect" id="nf_q28_firstTryCorrect">
+<input type="hidden" name="q28_correct" id="nf_q28_correct">
+<input type="hidden" name="q28_attempted" id="nf_q28_attempted">
+<input type="hidden" name="q28_page" id="nf_q28_page">
+<input type="hidden" name="q28_item" id="nf_q28_item">
+<input type="hidden" name="q28_skill" id="nf_q28_skill">
+<input type="hidden" name="q28_visual" id="nf_q28_visual">
+<input type="hidden" name="q28_prompt" id="nf_q28_prompt">
+<input type="hidden" name="q28_teacherSupportWhite" id="nf_q28_teacherSupportWhite">
+<input type="hidden" name="q28_teacherSupportOrange" id="nf_q28_teacherSupportOrange">
+<input type="hidden" name="q28_teacherSupportGrey" id="nf_q28_teacherSupportGrey">
+<input type="hidden" name="q28_teacherSupportTotal" id="nf_q28_teacherSupportTotal">
+<input type="hidden" name="q28_teacherSupportUsed" id="nf_q28_teacherSupportUsed">
+<input type="hidden" name="q28_lastTeacherSupport" id="nf_q28_lastTeacherSupport">
+<input type="hidden" name="q28_supportBeforeCheck" id="nf_q28_supportBeforeCheck">
+<input type="hidden" name="q28_supportAfterCheck" id="nf_q28_supportAfterCheck">
+<input type="hidden" name="q28_teacherSupportLog" id="nf_q28_teacherSupportLog">
+<input type="hidden" name="q29_answer" id="nf_q29_answer">
+<input type="hidden" name="q29_correctAnswer" id="nf_q29_correctAnswer">
+<input type="hidden" name="q29_attempts" id="nf_q29_attempts">
+<input type="hidden" name="q29_selfCorrections" id="nf_q29_selfCorrections">
+<input type="hidden" name="q29_firstTryCorrect" id="nf_q29_firstTryCorrect">
+<input type="hidden" name="q29_correct" id="nf_q29_correct">
+<input type="hidden" name="q29_attempted" id="nf_q29_attempted">
+<input type="hidden" name="q29_page" id="nf_q29_page">
+<input type="hidden" name="q29_item" id="nf_q29_item">
+<input type="hidden" name="q29_skill" id="nf_q29_skill">
+<input type="hidden" name="q29_visual" id="nf_q29_visual">
+<input type="hidden" name="q29_prompt" id="nf_q29_prompt">
+<input type="hidden" name="q29_teacherSupportWhite" id="nf_q29_teacherSupportWhite">
+<input type="hidden" name="q29_teacherSupportOrange" id="nf_q29_teacherSupportOrange">
+<input type="hidden" name="q29_teacherSupportGrey" id="nf_q29_teacherSupportGrey">
+<input type="hidden" name="q29_teacherSupportTotal" id="nf_q29_teacherSupportTotal">
+<input type="hidden" name="q29_teacherSupportUsed" id="nf_q29_teacherSupportUsed">
+<input type="hidden" name="q29_lastTeacherSupport" id="nf_q29_lastTeacherSupport">
+<input type="hidden" name="q29_supportBeforeCheck" id="nf_q29_supportBeforeCheck">
+<input type="hidden" name="q29_supportAfterCheck" id="nf_q29_supportAfterCheck">
+<input type="hidden" name="q29_teacherSupportLog" id="nf_q29_teacherSupportLog">
+<input type="hidden" name="q30_answer" id="nf_q30_answer">
+<input type="hidden" name="q30_correctAnswer" id="nf_q30_correctAnswer">
+<input type="hidden" name="q30_attempts" id="nf_q30_attempts">
+<input type="hidden" name="q30_selfCorrections" id="nf_q30_selfCorrections">
+<input type="hidden" name="q30_firstTryCorrect" id="nf_q30_firstTryCorrect">
+<input type="hidden" name="q30_correct" id="nf_q30_correct">
+<input type="hidden" name="q30_attempted" id="nf_q30_attempted">
+<input type="hidden" name="q30_page" id="nf_q30_page">
+<input type="hidden" name="q30_item" id="nf_q30_item">
+<input type="hidden" name="q30_skill" id="nf_q30_skill">
+<input type="hidden" name="q30_visual" id="nf_q30_visual">
+<input type="hidden" name="q30_prompt" id="nf_q30_prompt">
+<input type="hidden" name="q30_teacherSupportWhite" id="nf_q30_teacherSupportWhite">
+<input type="hidden" name="q30_teacherSupportOrange" id="nf_q30_teacherSupportOrange">
+<input type="hidden" name="q30_teacherSupportGrey" id="nf_q30_teacherSupportGrey">
+<input type="hidden" name="q30_teacherSupportTotal" id="nf_q30_teacherSupportTotal">
+<input type="hidden" name="q30_teacherSupportUsed" id="nf_q30_teacherSupportUsed">
+<input type="hidden" name="q30_lastTeacherSupport" id="nf_q30_lastTeacherSupport">
+<input type="hidden" name="q30_supportBeforeCheck" id="nf_q30_supportBeforeCheck">
+<input type="hidden" name="q30_supportAfterCheck" id="nf_q30_supportAfterCheck">
+<input type="hidden" name="q30_teacherSupportLog" id="nf_q30_teacherSupportLog">
+<input type="hidden" name="q31_answer" id="nf_q31_answer">
+<input type="hidden" name="q31_correctAnswer" id="nf_q31_correctAnswer">
+<input type="hidden" name="q31_attempts" id="nf_q31_attempts">
+<input type="hidden" name="q31_selfCorrections" id="nf_q31_selfCorrections">
+<input type="hidden" name="q31_firstTryCorrect" id="nf_q31_firstTryCorrect">
+<input type="hidden" name="q31_correct" id="nf_q31_correct">
+<input type="hidden" name="q31_attempted" id="nf_q31_attempted">
+<input type="hidden" name="q31_page" id="nf_q31_page">
+<input type="hidden" name="q31_item" id="nf_q31_item">
+<input type="hidden" name="q31_skill" id="nf_q31_skill">
+<input type="hidden" name="q31_visual" id="nf_q31_visual">
+<input type="hidden" name="q31_prompt" id="nf_q31_prompt">
+<input type="hidden" name="q31_teacherSupportWhite" id="nf_q31_teacherSupportWhite">
+<input type="hidden" name="q31_teacherSupportOrange" id="nf_q31_teacherSupportOrange">
+<input type="hidden" name="q31_teacherSupportGrey" id="nf_q31_teacherSupportGrey">
+<input type="hidden" name="q31_teacherSupportTotal" id="nf_q31_teacherSupportTotal">
+<input type="hidden" name="q31_teacherSupportUsed" id="nf_q31_teacherSupportUsed">
+<input type="hidden" name="q31_lastTeacherSupport" id="nf_q31_lastTeacherSupport">
+<input type="hidden" name="q31_supportBeforeCheck" id="nf_q31_supportBeforeCheck">
+<input type="hidden" name="q31_supportAfterCheck" id="nf_q31_supportAfterCheck">
+<input type="hidden" name="q31_teacherSupportLog" id="nf_q31_teacherSupportLog">
+<input type="hidden" name="q32_answer" id="nf_q32_answer">
+<input type="hidden" name="q32_correctAnswer" id="nf_q32_correctAnswer">
+<input type="hidden" name="q32_attempts" id="nf_q32_attempts">
+<input type="hidden" name="q32_selfCorrections" id="nf_q32_selfCorrections">
+<input type="hidden" name="q32_firstTryCorrect" id="nf_q32_firstTryCorrect">
+<input type="hidden" name="q32_correct" id="nf_q32_correct">
+<input type="hidden" name="q32_attempted" id="nf_q32_attempted">
+<input type="hidden" name="q32_page" id="nf_q32_page">
+<input type="hidden" name="q32_item" id="nf_q32_item">
+<input type="hidden" name="q32_skill" id="nf_q32_skill">
+<input type="hidden" name="q32_visual" id="nf_q32_visual">
+<input type="hidden" name="q32_prompt" id="nf_q32_prompt">
+<input type="hidden" name="q32_teacherSupportWhite" id="nf_q32_teacherSupportWhite">
+<input type="hidden" name="q32_teacherSupportOrange" id="nf_q32_teacherSupportOrange">
+<input type="hidden" name="q32_teacherSupportGrey" id="nf_q32_teacherSupportGrey">
+<input type="hidden" name="q32_teacherSupportTotal" id="nf_q32_teacherSupportTotal">
+<input type="hidden" name="q32_teacherSupportUsed" id="nf_q32_teacherSupportUsed">
+<input type="hidden" name="q32_lastTeacherSupport" id="nf_q32_lastTeacherSupport">
+<input type="hidden" name="q32_supportBeforeCheck" id="nf_q32_supportBeforeCheck">
+<input type="hidden" name="q32_supportAfterCheck" id="nf_q32_supportAfterCheck">
+<input type="hidden" name="q32_teacherSupportLog" id="nf_q32_teacherSupportLog">
+</form>
+<script>
+const ASSESSMENT_NAME='Grade 2 Math Preassessment';
+const OVERRIDE_CODE='259';
+const questions=[{"id": "q1", "page": 1, "item": 1, "skill": "Number Sense", "prompt": "How many apples are there?", "visual": "🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎", "choices": ["10", "11", "12", "13"], "correct": "12"}, {"id": "q2", "page": 1, "item": 2, "skill": "Number Sense", "prompt": "Which number is shown with tens and ones?", "visual": "🔟🔟🔟  • • • •", "choices": ["34", "43", "30", "7"], "correct": "34"}, {"id": "q3", "page": 1, "item": 3, "skill": "Number Sense", "prompt": "Which number is greater?", "visual": "27  ___  72", "choices": ["27", "72", "They are equal", "20"], "correct": "72"}, {"id": "q4", "page": 1, "item": 4, "skill": "Number Sense", "prompt": "Count by 2s. What comes next?", "visual": "2, 4, 6, 8, ___", "choices": ["9", "10", "11", "12"], "correct": "10"}, {"id": "q5", "page": 1, "item": 5, "skill": "Number Sense", "prompt": "Count by 5s. What comes next?", "visual": "5, 10, 15, 20, ___", "choices": ["21", "24", "25", "30"], "correct": "25"}, {"id": "q6", "page": 1, "item": 6, "skill": "Number Sense", "prompt": "Which number is 10 more than 36?", "visual": "36 + 10 = ___", "choices": ["37", "46", "26", "40"], "correct": "46"}, {"id": "q7", "page": 1, "item": 7, "skill": "Number Sense", "prompt": "Which number is 10 less than 58?", "visual": "58 − 10 = ___", "choices": ["57", "48", "68", "50"], "correct": "48"}, {"id": "q8", "page": 1, "item": 8, "skill": "Number Sense", "prompt": "Which is the expanded form of 64?", "visual": "64", "choices": ["6 + 4", "60 + 4", "40 + 6", "64 + 0"], "correct": "60 + 4"}, {"id": "q9", "page": 2, "item": 1, "skill": "Addition", "prompt": "Add the cubes.", "visual": "🧊🧊🧊🧊🧊  +  🧊🧊🧊", "choices": ["6", "7", "8", "9"], "correct": "8"}, {"id": "q10", "page": 2, "item": 2, "skill": "Addition", "prompt": "What is 14 + 5?", "visual": "14 + 5 = ___", "choices": ["18", "19", "20", "9"], "correct": "19"}, {"id": "q11", "page": 2, "item": 3, "skill": "Addition", "prompt": "What is 27 + 10?", "visual": "27 + 10 = ___", "choices": ["17", "28", "37", "47"], "correct": "37"}, {"id": "q12", "page": 2, "item": 4, "skill": "Addition", "prompt": "Which doubles fact is shown?", "visual": "🐸🐸🐸🐸  +  🐸🐸🐸🐸", "choices": ["4 + 4 = 8", "4 + 3 = 7", "8 + 4 = 12", "2 + 4 = 6"], "correct": "4 + 4 = 8"}, {"id": "q13", "page": 2, "item": 5, "skill": "Subtraction", "prompt": "Take away the crossed-out stars.", "visual": "⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐\n❌ ❌ ❌", "choices": ["3", "5", "8", "11"], "correct": "5"}, {"id": "q14", "page": 2, "item": 6, "skill": "Subtraction", "prompt": "What is 16 − 7?", "visual": "16 − 7 = ___", "choices": ["7", "8", "9", "10"], "correct": "9"}, {"id": "q15", "page": 2, "item": 7, "skill": "Subtraction", "prompt": "What is 30 − 10?", "visual": "30 − 10 = ___", "choices": ["10", "20", "30", "40"], "correct": "20"}, {"id": "q16", "page": 2, "item": 8, "skill": "Subtraction", "prompt": "There are 12 balloons. 4 pop. How many are left?", "visual": "🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈  −  4", "choices": ["6", "7", "8", "9"], "correct": "8"}, {"id": "q17", "page": 3, "item": 1, "skill": "Problem Solving", "prompt": "Lina has 9 crayons. She gets 6 more. How many crayons now?", "visual": "🖍️ 9  +  🖍️ 6", "choices": ["13", "14", "15", "16"], "correct": "15"}, {"id": "q18", "page": 3, "item": 2, "skill": "Problem Solving", "prompt": "There are 18 birds. 9 fly away. How many stay?", "visual": "🐦 18  −  🐦 9", "choices": ["7", "8", "9", "10"], "correct": "9"}, {"id": "q19", "page": 3, "item": 3, "skill": "Equal Groups", "prompt": "How many legs on 3 dogs?", "visual": "🐶🐶🐶  each has 4 legs", "choices": ["7", "10", "12", "14"], "correct": "12"}, {"id": "q20", "page": 3, "item": 4, "skill": "Arrays", "prompt": "How many dots are in the array?", "visual": "● ● ●\n● ● ●\n● ● ●", "choices": ["6", "8", "9", "12"], "correct": "9"}, {"id": "q21", "page": 3, "item": 5, "skill": "Money", "prompt": "How much money is shown?", "visual": "🪙10¢  🪙10¢  🪙5¢", "choices": ["15¢", "20¢", "25¢", "30¢"], "correct": "25¢"}, {"id": "q22", "page": 3, "item": 6, "skill": "Money", "prompt": "Which coins make 30¢?", "visual": "Choose the matching set.", "choices": ["10¢ + 10¢ + 10¢", "25¢ + 10¢", "5¢ + 5¢ + 5¢", "10¢ + 5¢"], "correct": "10¢ + 10¢ + 10¢"}, {"id": "q23", "page": 3, "item": 7, "skill": "Time", "prompt": "What time is shown?", "visual": "🕒", "choices": ["2:00", "3:00", "6:00", "12:00"], "correct": "3:00"}, {"id": "q24", "page": 3, "item": 8, "skill": "Time", "prompt": "Which time is half past 4?", "visual": "Half past means 30 minutes after.", "choices": ["4:00", "4:15", "4:30", "5:30"], "correct": "4:30"}, {"id": "q25", "page": 4, "item": 1, "skill": "Measurement", "prompt": "Which object is longer?", "visual": "✏️ pencil     🧹 broom", "choices": ["pencil", "broom", "same length", "eraser"], "correct": "broom"}, {"id": "q26", "page": 4, "item": 2, "skill": "Measurement", "prompt": "Which unit would you use to measure a desk?", "visual": "📏 measuring a desk", "choices": ["centimetres", "litres", "kilograms", "degrees"], "correct": "centimetres"}, {"id": "q27", "page": 4, "item": 3, "skill": "Geometry", "prompt": "How many sides does a rectangle have?", "visual": "▭", "choices": ["3", "4", "5", "6"], "correct": "4"}, {"id": "q28", "page": 4, "item": 4, "skill": "Geometry", "prompt": "Which shape has 3 sides?", "visual": "△   □   ○   ▭", "choices": ["triangle", "square", "circle", "rectangle"], "correct": "triangle"}, {"id": "q29", "page": 4, "item": 5, "skill": "Fractions", "prompt": "Which picture shows one half?", "visual": "◐    ●    ◔    ○", "choices": ["◐", "●", "◔", "○"], "correct": "◐"}, {"id": "q30", "page": 4, "item": 6, "skill": "Patterning", "prompt": "What comes next in the pattern?", "visual": "🔴 🔵 🔴 🔵 🔴 ___", "choices": ["🔴", "🔵", "🟢", "🟡"], "correct": "🔵"}, {"id": "q31", "page": 4, "item": 7, "skill": "Data", "prompt": "Which pet got the most votes?", "visual": "Cats: ★★★★★\nDogs: ★★★\nFish: ★★", "choices": ["Cats", "Dogs", "Fish", "They tie"], "correct": "Cats"}, {"id": "q32", "page": 4, "item": 8, "skill": "Data", "prompt": "How many more cats than fish?", "visual": "Cats: ★★★★★\nFish: ★★", "choices": ["2", "3", "5", "7"], "correct": "3"}];
+let currentIndex=0;
+let startTime=new Date();
+let pageVisits={1:1,2:0,3:0,4:0};
+let teacherSupportMasterLog=[];
+const qData={};
+questions.forEach(q=>{qData[q.id]={qid:q.id,page:q.page,item:q.item,skill:q.skill,prompt:q.prompt,visual:q.visual,studentAnswer:'',correctAnswer:q.correct,attempts:0,selfCorrections:0,firstTryCorrect:false,correct:false,attempted:false,locked:false,teacherSupport:{white:0,orange:0,grey:0,total:0,used:false,lastSupport:'',supportBeforeCheck:0,supportAfterCheck:0},teacherSupportLog:[],lastCheckedAnswer:'',changedSinceCheck:false}});
+function $(id){return document.getElementById(id)}
+function currentQ(){return questions[currentIndex]}
+function currentD(){return qData[currentQ().id]}
+function safe(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function renderNav(){const wrap=$('questionList');wrap.innerHTML='';questions.forEach((q,i)=>{const d=qData[q.id];const b=document.createElement('button');b.className='qNav'+(i===currentIndex?' active':'')+(d.correct?' correct':(d.attempted?' incorrect':''))+(d.teacherSupport.used?' supported':'');b.textContent='Q'+(i+1);b.onclick=()=>goTo(i);wrap.appendChild(b)})}
+function renderQuestion(){const q=currentQ(),d=currentD();$('pagePill').textContent=`Page ${q.page} of 4`;$('qPill').textContent=`Question ${currentIndex+1} of ${questions.length}`;let choices=q.choices.map(c=>`<button class="choice ${d.studentAnswer===c?'selected':''} ${d.locked&&c===q.correct?'lockedCorrect':''}" ${d.locked?'disabled':''} onclick="selectAnswer(${JSON.stringify(c)})">${safe(c)}</button>`).join('');$('questionCard').innerHTML=`<div class="skillTag">${safe(q.skill)}</div><div class="questionTitle">Q${currentIndex+1}</div><div class="prompt">${safe(q.prompt)}</div><div class="visual">${safe(q.visual)}</div><div class="choices">${choices}</div><div class="controls"><button class="primary" onclick="checkAnswer()" ${d.locked?'disabled':''}>Check Answer</button><button class="secondary" onclick="clearAnswer()" ${d.locked?'disabled':''}>Clear</button></div><div id="feedback" class="feedback ${d.correct?'good':(d.attempted?'bad':'')}">${d.correct?'Correct and locked.':(d.attempted?'Not yet. Try again.':'')}</div><div class="small">Attempts: ${d.attempts} | Self-corrections: ${d.selfCorrections} | Teacher support on this question: ${d.teacherSupport.total}</div>`;renderNav();updateStats()}
+function selectAnswer(ans){const d=currentD();if(d.locked)return;if(d.studentAnswer && d.studentAnswer!==ans && !d.changedSinceCheck){d.selfCorrections++;d.changedSinceCheck=true}d.studentAnswer=ans;renderQuestion()}
+function clearAnswer(){const d=currentD();if(d.locked)return;if(d.studentAnswer && !d.changedSinceCheck){d.selfCorrections++;d.changedSinceCheck=true}d.studentAnswer='';renderQuestion()}
+function checkAnswer(){const d=currentD(),q=currentQ();if(d.locked)return;if(!d.studentAnswer){$('feedback').className='feedback bad';$('feedback').textContent='Choose an answer first.';return}d.attempts++;d.attempted=true;d.lastCheckedAnswer=d.studentAnswer;d.changedSinceCheck=false;if(d.studentAnswer===q.correct){d.correct=true;d.locked=true;if(d.attempts===1)d.firstTryCorrect=true;$('feedback').className='feedback good';$('feedback').textContent='Correct. Locked.'}else{$('feedback').className='feedback bad';$('feedback').textContent='Not yet. Try again.'}renderQuestion()}
+function recordTeacherSupport(level){const q=currentQ(),d=currentD();d.teacherSupport[level]++;d.teacherSupport.total++;d.teacherSupport.used=true;d.teacherSupport.lastSupport=level;if(d.attempts===0)d.teacherSupport.supportBeforeCheck++;else d.teacherSupport.supportAfterCheck++;const entry={question:q.id,questionNumber:currentIndex+1,page:q.page,item:q.item,skill:q.skill,support:level,time:new Date().toISOString(),attemptsSoFar:d.attempts,answerSoFar:d.studentAnswer};d.teacherSupportLog.push(entry);teacherSupportMasterLog.push(entry);$('status').textContent=`Recorded ${level} teacher support for Q${currentIndex+1}.`;renderQuestion()}
+function goTo(i){currentIndex=i;pageVisits[currentQ().page]++;renderQuestion()}
+function nextQuestion(){if(currentIndex<questions.length-1)goTo(currentIndex+1)}
+function prevQuestion(){if(currentIndex>0)goTo(currentIndex-1)}
+function totals(){const ds=Object.values(qData);const attempted=ds.filter(d=>d.attempted).length,score=ds.filter(d=>d.correct).length;const first=ds.filter(d=>d.firstTryCorrect).length;const attempts=ds.reduce((s,d)=>s+d.attempts,0);const corrections=ds.reduce((s,d)=>s+d.selfCorrections,0);const white=ds.reduce((s,d)=>s+d.teacherSupport.white,0),orange=ds.reduce((s,d)=>s+d.teacherSupport.orange,0),grey=ds.reduce((s,d)=>s+d.teacherSupport.grey,0);const support=white+orange+grey;const qsSupport=ds.filter(d=>d.teacherSupport.used).length;return{attempted,score,first,attempts,corrections,white,orange,grey,support,qsSupport,independent:questions.length-qsSupport,unattempted:questions.length-attempted,pctAttempted:attempted?Math.round(score/attempted*100):0,pctAll:Math.round(score/questions.length*100),level:score>=28?'Strong understanding':score>=22?'Approaching expectations':score>=16?'Some understanding':attempted?'Needs support':'No attempted questions'}}
+function updateStats(){const t=totals();$('scoreNow').textContent=t.score;$('attemptedNow').textContent=t.attempted;$('firstTryNow').textContent=t.first;$('supportNow').textContent=t.support}
+function toggleTeacherPanel(){const p=$('teacherPanel');p.classList.toggle('open');updateStats()}
+function setField(id,value){const el=$('nf_'+id);if(el)el.value=value}
+function buildForm(partial,overrideUsed){const t=totals(),end=new Date(),elapsedSeconds=Math.round((end-startTime)/1000),elapsedMinutes=Math.round(elapsedSeconds/60*100)/100;setField('assessmentName',ASSESSMENT_NAME);setField('studentId',$('studentId').value.trim());setField('startTime',startTime.toISOString());setField('endTime',end.toISOString());setField('elapsedSeconds',elapsedSeconds);setField('elapsedMinutes',elapsedMinutes);setField('score',t.score);setField('totalQuestions',questions.length);setField('attemptedQuestions',t.attempted);setField('unattemptedQuestions',t.unattempted);setField('percentageAttemptedOnly',t.pctAttempted);setField('percentageOfAllQuestions',t.pctAll);setField('firstTryCorrectTotal',t.first);setField('totalAttempts',t.attempts);setField('totalSelfCorrections',t.corrections);setField('pageVisits',JSON.stringify(pageVisits));setField('partialSubmit',partial?'yes':'no');setField('overrideUsed',overrideUsed?'yes':'no');setField('assessmentLevel',t.level);setField('totalWhiteSupports',t.white);setField('totalOrangeSupports',t.orange);setField('totalGreySupports',t.grey);setField('totalTeacherSupports',t.support);setField('questionsWithTeacherSupport',t.qsSupport);setField('independentQuestions',t.independent);setField('allQuestionDataJSON',JSON.stringify(qData));setField('teacherSupportMasterLogJSON',JSON.stringify(teacherSupportMasterLog));questions.forEach((q,i)=>{const d=qData[q.id],n=i+1;setField(`q${n}_answer`,d.studentAnswer);setField(`q${n}_correctAnswer`,d.correctAnswer);setField(`q${n}_attempts`,d.attempts);setField(`q${n}_selfCorrections`,d.selfCorrections);setField(`q${n}_firstTryCorrect`,d.firstTryCorrect);setField(`q${n}_correct`,d.correct);setField(`q${n}_attempted`,d.attempted);setField(`q${n}_page`,d.page);setField(`q${n}_item`,d.item);setField(`q${n}_skill`,d.skill);setField(`q${n}_visual`,d.visual);setField(`q${n}_prompt`,d.prompt);setField(`q${n}_teacherSupportWhite`,d.teacherSupport.white);setField(`q${n}_teacherSupportOrange`,d.teacherSupport.orange);setField(`q${n}_teacherSupportGrey`,d.teacherSupport.grey);setField(`q${n}_teacherSupportTotal`,d.teacherSupport.total);setField(`q${n}_teacherSupportUsed`,d.teacherSupport.used);setField(`q${n}_lastTeacherSupport`,d.teacherSupport.lastSupport);setField(`q${n}_supportBeforeCheck`,d.teacherSupport.supportBeforeCheck);setField(`q${n}_supportAfterCheck`,d.teacherSupport.supportAfterCheck);setField(`q${n}_teacherSupportLog`,JSON.stringify(d.teacherSupportLog))});return $('netlifyForm')}
+function encodeForm(form){return new URLSearchParams(new FormData(form)).toString()}
+async function submitAssessment(partial){const id=$('studentId').value.trim();if(!/^\d{4}$/.test(id)){$('status').textContent='Enter a 4-digit student ID before submitting.';return}let overrideUsed=false;if(partial){const code=prompt('Partial submit requires teacher override code.');if(code!==OVERRIDE_CODE){$('status').textContent='Partial submit cancelled. Override code was not accepted.';return}overrideUsed=true}else if(totals().attempted<questions.length){$('status').textContent='Not all questions are attempted. Use Partial Submit with override code 259, or finish the assessment.';return}const form=buildForm(partial,overrideUsed);$('status').textContent='Submitting to Netlify Forms...';try{const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:encodeForm(form)});if(res.ok){$('status').textContent='Submitted to Netlify Forms successfully.'}else{$('status').textContent='Netlify submission returned an error. Check the deployed form name: grade-2-math-preassessment.'}}catch(e){$('status').textContent='Submission error. On a deployed Netlify site, this will post to the grade-2-math-preassessment form. Error: '+e.message}}
+function resetAssessment(){if(!confirm('Reset the whole Grade 2 Math Preassessment? This clears answers, attempts, self-corrections, timing, page visits, and teacher support.'))return;location.reload()}
+renderQuestion();
+</script>
+</body>
+</html>
